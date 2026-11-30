@@ -1,0 +1,91 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <meta name="theme-color" content="#f5f7f2">
+  <title>Student Expense Tracker</title>
+  <link rel="stylesheet" href="style.css">
+  <script src="script.js" defer></script>
+</head>
+<body>
+  <main class="app">
+    <header class="page-header">
+      <div class="brand-mark" aria-hidden="true">S</div>
+      <div>
+        <p class="eyebrow">YOUR MONEY, MADE SIMPLE</p>
+        <h1>Student Expense Tracker</h1>
+        <p class="intro">Keep an eye on where your money goes.</p>
+      </div>
+    </header>
+
+    <section class="summary-card" aria-labelledby="summary-title">
+      <div class="summary-copy">
+        <p class="eyebrow" id="summary-title">TOTAL EXPENSES</p>
+        <p class="total" id="total-expenses" aria-live="polite">$0.00</p>
+        <p class="summary-note">Your spending so far</p>
+      </div>
+      <div class="summary-icon" aria-hidden="true">↗</div>
+    </section>
+
+    <section class="content-grid">
+      <section class="panel form-panel" aria-labelledby="form-title">
+        <div class="section-heading">
+          <div>
+            <p class="eyebrow">START TRACKING</p>
+            <h2 id="form-title">Add an expense</h2>
+          </div>
+          <span class="heading-icon" aria-hidden="true">＋</span>
+        </div>
+
+        <form id="expense-form" novalidate>
+          <label for="expense-name">Expense name</label>
+          <input id="expense-name" name="name" type="text" placeholder="e.g. Textbooks" autocomplete="off" required>
+
+          <div class="field-row">
+            <div class="field">
+              <label for="expense-amount">Amount</label>
+              <div class="amount-input">
+                <span aria-hidden="true">$</span>
+                <input id="expense-amount" name="amount" type="number" placeholder="0.00" min="0.01" step="0.01" inputmode="decimal" required>
+              </div>
+            </div>
+            <div class="field">
+              <label for="expense-category">Category</label>
+              <select id="expense-category" name="category">
+                <option value="Food">Food</option>
+                <option value="Books">Books</option>
+                <option value="Transport">Transport</option>
+                <option value="Housing">Housing</option>
+                <option value="Personal">Personal</option>
+                <option value="Other">Other</option>
+              </select>
+            </div>
+          </div>
+
+          <p class="form-message" id="form-message" role="alert" aria-live="assertive"></p>
+          <button class="add-button" type="submit">Add expense <span aria-hidden="true">→</span></button>
+        </form>
+      </section>
+
+      <section class="panel expenses-panel" aria-labelledby="expenses-title">
+        <div class="section-heading expenses-heading">
+          <div>
+            <p class="eyebrow">YOUR RECORDS</p>
+            <h2 id="expenses-title">Recent expenses</h2>
+          </div>
+          <span class="expense-count" id="expense-count">0 items</span>
+        </div>
+        <ul class="expense-list" id="expense-list" aria-live="polite" aria-relevant="additions removals">
+          <li class="empty-state" id="empty-state">
+            <span class="empty-icon" aria-hidden="true">▤</span>
+            <strong>No expenses yet</strong>
+            <span>Add your first expense to get started.</span>
+          </li>
+        </ul>
+      </section>
+    </section>
+    <footer>Small steps make a big difference.</footer>
+  </main>
+</body>
+</html>
